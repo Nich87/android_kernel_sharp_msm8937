@@ -1,0 +1,11 @@
+
+menu "SHARP WLAN facilities support"
+
+config SHARP_WLAN_FACILITIES
+	bool "Sharp WLAN facilities support"
+	default n
+	---help---
+	  Enable WLAN facilities support for MAC address setting and NV switching,
+	  etc. for Sharp devices.
+
+endmenu

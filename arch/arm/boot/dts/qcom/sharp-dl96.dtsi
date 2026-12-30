@@ -1,0 +1,240 @@
+/*
+ * Copyright (c) 2015-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*****************************************/
+/*  Add SHARP include                    */
+/*****************************************/
+#include "sharp_pinctrl/sharp-pinctrl-dl96.dtsi"
+#include "sharp-lcd-dl.dtsi"
+
+/ {
+  /* SHARP_EXTEND PlayReady [PR-21] 2017.05.02 start */
+  /*----------------------------------------------*/
+  /* playready                                    */
+  /*----------------------------------------------*/
+  reserved-memory {
+        qseecom_mem: qseecom_region@0 {
+           compatible = "shared-dma-pool";
+           reusable;
+           alignment = <0 0x400000>;
+           size = <0 0x1c00000>;  /** 28MB */
+	};
+  };
+  /* SHARP_EXTEND PlayReady [PR-21] 2017.05.02 end */
+};
+
+&soc {
+	/**************************************/
+	/* BLSP#1(BLSP1 SPI1)                 */
+	/**************************************/
+	spi@78B5000 {
+		status = "ok";
+	};
+
+	/**************************************/
+	/* BLSP#2(BLSP1 I2C2)                 */
+	/**************************************/
+	i2c@78B6000 {
+		status = "ok";
+	};
+
+	/**************************************/
+	/* BLSP#3(BLSP1 I2C3)                 */
+	/**************************************/
+	i2c@78B7000 {
+		status = "ok";
+		shtps_fts@38 {
+			status = "ok";
+			compatible = "sharp,shtps_fts";
+			reg = <0x38>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <65 0>;
+
+			/* user defined property */
+			shtps_fts,rst_pin = <&tlmm 64 0>;
+			shtps_fts,vdd_3_0V = <&pm8937_l10>;
+			shtps_fts,test_mode_gpio = <&tlmm 133 0>;
+			pinctrl-names = "test_mode_pull_up", "test_mode_pull_down";
+			pinctrl-0 = <&shtps_test_mode_pull_up>;
+			pinctrl-1 = <&shtps_test_mode_pull_down>;
+		};
+	};
+
+	/**************************************/
+	/* BLSP#4(BLSP1 SPI4)                 */
+	/**************************************/
+	spi@78B8000 {
+		status = "ok";
+		sensorhub@0 {
+			status = "ok";
+			compatible = "sharp,sensorhub";
+			reg = <0>;
+			spi-max-frequency = <2000000>;
+			spi-cpol;
+			spi-cpha;
+			qcom,shub-gpio-reset = <&tlmm 39 0>;
+			qcom,shub-gpio-brmp = <&tlmm 96 0>;
+			qcom,shub-gpio-int0 = <&tlmm 44 0>;
+			qcom,shub-gpio-int1 = <&tlmm 42 0>;
+			pinctrl-names = "shub_reset_active","shub_reset_suspend",
+							"shub_int0_active","shub_int0_suspend",
+							"shub_int0_pullup","shub_int0_pulldown",
+							"shub_int1_active","shub_int1_suspend",
+							"shub_brmp_active","shub_brmp_suspend";
+			pinctrl-0 = <&shub_reset_active>;
+			pinctrl-1 = <&shub_reset_suspend>;
+			pinctrl-2 = <&shub_int0_active>;
+			pinctrl-3 = <&shub_int0_suspend>;
+			pinctrl-4 = <&shub_int0_pullup>;
+			pinctrl-5 = <&shub_int0_pulldown>;
+			pinctrl-6 = <&shub_int1_active>;
+			pinctrl-7 = <&shub_int1_suspend>;
+			pinctrl-8 = <&shub_brmp_active>;
+			pinctrl-9 = <&shub_brmp_suspend>;
+			shub,shub_acc_axis_val = <0>;
+			shub,shub_gyro_axis_val = <0>;
+			shub,shub_mag_axis_val = <1>;
+		};
+	};
+
+	/**************************************/
+	/* BLSP#5(BLSP2 I2C1)                 */
+	/**************************************/
+	i2c@7AF5000 {
+		status = "ok";
+		cxd224x-i2c@28 {
+			status = "ok";
+			compatible = "cxd224x-i2c";
+			reg = <0x28>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <62 0>;
+			cxd224x,irq_gpio  = <&tlmm 62 0x00>;
+			cxd224x,wake_gpio = <&tlmm 41 0x00>;
+			cxd224x,rst_gpio  = <&tlmm 35 0x00>;
+			pinctrl-names = "cxd224x_default_int","cxd224x_default_wake","cxd224x_default_rst";
+			pinctrl-0 = <&nfc_nint_active>;
+			pinctrl-1 = <&nfc_pon_active>;
+			pinctrl-2 = <&nfc_rst_active>;
+		};
+	};
+
+	/**************************************/
+	/* BLSP#6(NOT USE)                    */
+	/**************************************/
+
+	/**************************************/
+	/* BLSP#7(NOT USE)                    */
+	/**************************************/
+
+	/**************************************/
+	/* BLSP#8(BLSP2 I2C4)                 */
+	/**************************************/
+	i2c@7AF8000 {
+		status = "ok";
+		blsp_i2c_ga2ap030@39 {
+			compatible = "sharp,gp2ap030"; 
+			status = "ok";
+			reg = <0x39>;
+
+			qcom,prox-int-gpio  = <&tlmm 43 0x00>;
+			interrupt-parent  = <&tlmm>;
+			interrupts = <43 0>;
+			pinctrl-names = "prox_int_active","prox_int_suspend";
+			pinctrl-0 = <&prox_int_active>;
+			pinctrl-1 = <&prox_int_suspend>;
+		};
+	};
+
+	flip_switch {
+		compatible = "flip_switch";
+		qcom,flip-det-gpio  = <&tlmm 45 0x00>;
+		interrupt-parent  = <&tlmm>;
+		interrupts = <45 0>;
+		interrupt-names = "flip_det";
+		pinctrl-names = "flip_det_active","flip_det_suspend";
+		pinctrl-0 = <&flip_det_active>;
+		pinctrl-1 = <&flip_det_suspend>;
+	};
+
+	snfc_en {
+		compatible = "snfc_en";
+		qcom,nfc-nint   = <&tlmm 62 0x00>;
+		qcom,nfc-status = <&tlmm 63 0x00>;
+		pinctrl-names = "nfc_pon_active","nfc_pon_suspend",
+						"nfc_status_active","nfc_status_suspend";
+		pinctrl-0 = <&nfc_pon_active>;
+		pinctrl-1 = <&nfc_pon_suspend>;
+		pinctrl-2 = <&nfc_status_active>;
+		pinctrl-3 = <&nfc_status_suspend>;
+	};
+
+	int_codec: sound {
+		compatible = "qcom,msm8952-audio-codec";
+		qcom,model = "msm8952-snd-card-mtp";
+/* SH_AUDIO_DRIVER -> */ /*23-004*/
+		/delete-property/ qcom,cdc-us-euro-gpios;
+		qcom,msm-mbhc-hphl-swh = <1>;
+/* SH_AUDIO_DRIVER <- */ /*23-004*/
+/* SH_AUDIO_DRIVER -> */ /*23-001*/
+		qcom,msm-micbias1-ext-cap;
+		qcom,audio-routing =
+			"RX_BIAS", "MCLK",
+			"SPK_RX_BIAS", "MCLK",
+			"INT_LDO_H", "MCLK",
+			"MIC BIAS External", "Handset Mic",
+			"MIC BIAS External2", "Headset Mic",
+			"AMIC1", "MIC BIAS External",
+			"AMIC2", "MIC BIAS External2";
+/* SH_AUDIO_DRIVER <- */ /*23-001*/
+/* SH_AUDIO_DRIVER -> */ /*23-004*/
+		qcom,msm-gpios =
+			"pri_i2s";
+		qcom,pinctrl-names =
+			"all_off",
+			"pri_i2s_act";
+		pinctrl-names =
+			"all_off",
+			"pri_i2s_act";
+		pinctrl-0 = <&cdc_pdm_lines_sus &cdc_pdm_lines_2_sus>;
+		pinctrl-1 = <&cdc_pdm_lines_act &cdc_pdm_lines_2_act>;
+		/delete-property/ pinctrl-2;
+		/delete-property/ pinctrl-3;
+		/delete-property/ pinctrl-4;
+		/delete-property/ pinctrl-5;
+		/delete-property/ pinctrl-6;
+		/delete-property/ pinctrl-7;
+/* SH_AUDIO_DRIVER <- */ /*23-004*/
+/* SH_AUDIO_DRIVER -> */ /*23-008*/
+		/delete-property/ qcom,hdmi-dba-codec-rx;
+/* SH_AUDIO_DRIVER <- */ /*23-008*/
+	};
+
+/* SH_USB_DRIVER -> */
+	usb_otg: usb@78db000 {
+		qcom,hsusb-otg-phy-init-seq =
+			<0x73 0x80 0x3D 0x81 0x37 0x82 0xffffffff>;
+	};
+/* SH_USB_DRIVER <- */
+};
+/* SH_AUDIO_DRIVER -> */ /*23-003*/
+&pm8937_1 {
+	pm8937_cajon_dig: 8952_wcd_codec@f000 {
+		compatible = "qcom,msm8x16_wcd_codec";
+		qcom,cdc-micbias-cfilt-mv = <2700000>;
+	};
+};
+/* SH_AUDIO_DRIVER <- */ /*23-003*/
+
+#include "sharp-dl96-vib.dtsi"
+#include "sharp-dl96-pm8937.dtsi"
+#include "sharp-dl96-pmi8952.dtsi"

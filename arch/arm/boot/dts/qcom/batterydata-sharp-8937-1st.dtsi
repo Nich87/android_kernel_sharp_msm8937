@@ -1,0 +1,59 @@
+/* Copyright (c) 2014, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+qcom,sharp-8937-1st {
+	qcom,max-voltage-uv = <4360000>;
+	qcom,nom-batt-capacity-mah = <2700>;
+	qcom,batt-id-kohm = <0>;
+	qcom,battery-beta = <3380>;
+	qcom,battery-type = "sharp";
+	qcom,chg-rslow-comp-c1 = <2902730>;
+	qcom,chg-rslow-comp-c2 = <4480302>;
+	qcom,chg-rs-to-rslow = <934708>;
+	qcom,chg-rslow-comp-thr = <0xAC>;
+	qcom,checksum = <0xF58C>;
+	qcom,gui-version = "PMI8950GUI - 2.0.0.16";
+	qcom,fg-profile-data = [
+		E3 83 C3 7C
+		D1 80 9F 76
+		55 83 8D 64
+		08 83 17 8E
+		71 82 48 98
+		BD B6 19 C3
+		58 15 EC 83
+		9A 7C 94 80
+		11 76 5B 83
+		50 37 68 82
+		24 8E 7A 82
+		60 98 0B B7
+		9F C3 58 10
+		78 0A AB 5B
+		0F 6F 71 FD
+		7B 28 37 47
+		8E 3A 00 00
+		EE 47 16 30
+		07 41 00 00
+		00 00 00 00
+		00 00 00 00
+		56 70 83 6B
+		B0 61 70 81
+		F0 6F EE 63
+		CE 61 E1 80
+		E2 6D E1 60
+		4B 7D C4 A3
+		1A 9C 63 03
+		65 A0 71 0C
+		28 00 FF 36
+		F0 11 30 03
+		00 00 00 0C
+	];
+};

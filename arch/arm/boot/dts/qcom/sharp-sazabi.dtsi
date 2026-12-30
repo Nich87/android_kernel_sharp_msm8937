@@ -1,0 +1,69 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&mdss_dsi0 {
+	vdd-supply = <&pm8937_l10>;
+	/delete-property/ vddio-supply;
+	/delete-property/ qcom,platform-enable-gpio;
+	/delete-property/ qcom,platform-bklight-en-gpio;
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-1;
+};
+
+&mdss_dsi1 {
+	vdd-supply = <&pm8937_l10>;
+};
+
+&dsi_panel_pwr_supply {
+	qcom,panel-supply-entry@0 {
+		qcom,supply-min-voltage = <2800000>;
+		qcom,supply-max-voltage = <2800000>;
+		qcom,supply-post-on-sleep = <1>;
+		qcom,supply-post-off-sleep = <20>;
+	};
+	/delete-node/ qcom,panel-supply-entry@1;
+};
+
+&dsi_panel_pwr_supply {
+	qcom,panel-supply-entry@2 {
+		qcom,supply-post-on-sleep = <24>;
+		qcom,supply-post-off-sleep = <1>;
+	};
+	qcom,panel-supply-entry@3 {
+		qcom,supply-pre-off-sleep = <1>;
+		qcom,supply-post-off-sleep = <9>;
+	};
+};
+
+&mdss_dsi0 {
+	qcom,platform-reset-gpio = <&tlmm 132 0>;
+};
+
+&mdss_dsi0 {
+	qcom,dsi-pref-prim-pan = <&dsi_sazabi_720p_vid>;
+};
+
+&lab_regulator {
+	/delete-property/ qcom,qpnp-lab-use-default-voltage;
+	qcom,qpnp-lab-init-voltage = <5400000>;
+	qcom,qpnp-lab-init-lcd-voltage = <5400000>;
+};
+
+&ibb_regulator {
+	/delete-property/ qcom,qpnp-ibb-use-default-voltage;
+	qcom,qpnp-ibb-init-voltage = <5300000>;
+	qcom,qpnp-ibb-init-lcd-voltage = <5300000>;
+	qcom,qpnp-ibb-lab-pwrup-delay = <4000>;
+	qcom,qpnp-ibb-lab-pwrdn-delay = <4000>;
+};
+

@@ -1,0 +1,22 @@
+#
+# Sharp Touchscreen configuration
+#
+
+if TOUCHSCREEN_SHTPS
+
+	config SHTPS_FOCALTECH_DEV
+		tristate "Focaltech Device"
+		default n
+		depends on TOUCHSCREEN_SHTPS
+
+	config SHTPS_FOCALTECH_FT8607_5
+		tristate "FOCALTECH FT8607-5"
+		default n
+		depends on SHTPS_FOCALTECH_DEV
+
+	config SHTPS_FOCALTECH_FT8607_6
+		tristate "FOCALTECH FT8607-6"
+		default n
+		depends on SHTPS_FOCALTECH_DEV
+
+endif # TOUCHSCREEN_SHTPS

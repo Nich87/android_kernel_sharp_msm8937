@@ -1,0 +1,10 @@
+ifneq (, $(filter F%, $(SH_BUILD_ID)))
+	EXTRA_CFLAGS += -DSHTPS_FACTORY_MODE_ENABLE
+endif
+
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+	EXTRA_CFLAGS += -DSHTPS_ENGINEER_BUILD_ENABLE
+endif
+
+EXTRA_CFLAGS += -I$(src)/..
+
